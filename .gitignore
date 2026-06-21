@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# 虚拟环境
+venv/
+.venv/
+
+# 向量数据库（本地持久化，每次运行自动生成）
+chroma_db/
+
+# 聊天历史（用户隐私数据）
+chat_history/
+
+# MD5 去重缓存（运行时自动生成）
+md5.text
+
+# IDE
+.vscode/
+.idea/
+
+# 超能力工具缓存
+.superpowers/
+
+# 环境变量
+.env
+
+# 系统文件
+.DS_Store
+Thumbs.db

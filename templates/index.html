@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 智能客服</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ===== 侧边栏 ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">📚</span>
+                <span class="brand-text">知识库管理</span>
+            </div>
+
+            <!-- 上传区域 -->
+            <div class="sidebar-section">
+                <h3 class="section-title">📄 上传文档</h3>
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📤</div>
+                    <p class="upload-hint">拖拽 .txt / .docx 文件到此处</p>
+                    <p class="upload-or">或</p>
+                    <label class="upload-label" for="fileInput">选择文件</label>
+                    <input type="file" id="fileInput" accept=".txt,.docx" hidden>
+                    <p class="upload-selected" id="uploadSelected" style="display:none"></p>
+                </div>
+                <button class="btn btn-primary btn-full" id="uploadBtn" disabled>
+                    上传到知识库
+                </button>
+                <div class="upload-status" id="uploadStatus"></div>
+            </div>
+
+            <!-- 文档列表 -->
+            <div class="sidebar-section sidebar-section-grow">
+                <h3 class="section-title">📋 已入库文档 <span class="badge" id="docCount">0</span></h3>
+                <ul class="doc-list" id="docList">
+                    <li class="doc-item-empty">暂无文档</li>
+                </ul>
+            </div>
+
+            <!-- 会话切换 -->
+            <div class="sidebar-section">
+                <h3 class="section-title">💬 会话</h3>
+                <select class="select" id="sessionSelect">
+                    <option value="user_001">user_001</option>
+                </select>
+                <button class="btn btn-outline btn-full" id="newSessionBtn">
+                    + 新建会话
+                </button>
+                <button class="btn btn-outline btn-full" id="renameSessionBtn">
+                    ✏️ 重命名会话
+                </button>
+                <button class="btn btn-danger-outline btn-full" id="deleteSessionBtn">
+                    🗑️ 删除当前会话
+                </button>
+            </div>
+
+            <!-- 侧边栏折叠按钮 -->
+            <button class="sidebar-toggle" id="sidebarToggle" title="折叠侧边栏">◀</button>
+        </aside>
+
+        <!-- ===== 主聊天区域 ===== -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <h2>🤖 智能客服</h2>
+                <span class="chat-subtitle">基于 RAG 知识库的智能问答系统</span>
+                <button class="btn btn-icon" id="expandSidebar" title="展开侧边栏" style="display:none">▶</button>
+            </header>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-welcome">
+                    <div class="welcome-icon">🤖</div>
+                    <h3>你好！有什么可以帮你的？</h3>
+                    <p>基于知识库文档回答你的问题，支持流式实时回复</p>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <textarea
+                        id="messageInput"
+                        class="chat-input"
+                        placeholder="输入你的问题，按 Enter 发送..."
+                        rows="1"
+                    ></textarea>
+                    <button class="btn btn-send" id="sendBtn" title="发送">
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+                <p class="chat-disclaimer">AI 回答仅供参考，请以知识库文档为准</p>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
